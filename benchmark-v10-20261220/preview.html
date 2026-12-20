@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 项目七步流程 · 动画预览 V10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f5f2;background:radial-gradient(ellipse at 26% 38%,#192739,#0c111b 63%);font:15px system-ui,"Microsoft YaHei",sans-serif}
+main{display:flex;justify-content:center;align-items:center;min-height:100dvh;gap:clamp(32px,5vw,98px);padding:22px}
+#frame{width:min(calc((100dvh - 52px)*.5625),49vw);aspect-ratio:9/16;position:relative;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px #ffffff29,0 20px 68px #0006;cursor:pointer;background:#0b1222}
+iframe{border:none;width:1080px;height:1920px;transform-origin:0 0;position:absolute;pointer-events:none}
+aside{width:min(400px,40vw)}
+small{font-size:12px;color:#f6d17a;letter-spacing:.17em;font-weight:700}
+h1{font-size:clamp(24px,2.2vw,33px);margin:12px 0 6px;letter-spacing:.01em}p{margin:0;color:#a9b9cf;font-size:14px}
+nav{display:grid;gap:4px;margin:26px 0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;border-radius:9px}
+nav button{display:grid;grid-template-columns:38px 1fr 54px;align-items:center;text-align:left;padding:0 13px;height:clamp(37px,5.4vh,59px);color:#e0e6ed;font-weight:550}
+nav span,time{font:13px ui-monospace,Consolas,monospace;color:#8fa3c1;font-variant-numeric:tabular-nums}nav time{text-align:right}
+nav button:hover,.controls button:hover{background:#233041}
+nav button.current{background:#243753;box-shadow:inset 3px 0 #ffd064;color:#fff}nav button.current span,nav button.current time{color:#ffda8a}
+input{width:100%;accent-color:#ffd064;margin:0;height:24px;cursor:pointer}
+.controls{display:flex;align-items:center;gap:8px;margin:11px 0 16px}.controls button{font-size:14px;padding:9px}
+#play{background:#ffd064;color:#111b2b;font-weight:750;min-width:80px}
+#pos{margin-right:auto;color:#d2deee;font-size:14px}
+#help{font-size:12px;color:#95a7bd}
+#frame:fullscreen{width:100vw;height:100vh;border-radius:0;background:black}
+@media(max-width:740px) and (orientation:portrait){main{display:block;padding:8px}#frame{width:min(calc((100dvh - 114px)*.5625),100%);margin:auto}aside{width:100%;display:flex;flex-direction:column}header,#help{display:none}nav{order:3;grid-template-columns:1fr 1fr;gap:3px;margin:14px 0}nav button{font-size:12px;grid-template-columns:21px 1fr;padding:0 5px}nav time{display:none}input{margin-top:5px}.controls{margin:5px 0;gap:2px}.controls button{padding:8px}}
+body{background:radial-gradient(#18355613 1px,transparent 1px) 0 0 / 19px 19px,#e9eff6;color:#14243b}
+#frame{background:#eef3f9;box-shadow:0 20px 55px #2f342532,0 1px 3px #2223;border-radius:7px}
+small,nav button.current span,nav button.current time{color:#083aff}
+p,#help,nav span,nav time{color:#596674}
+nav button,#pos{color:#14243b}nav button:hover,.controls button:hover{background:#f8fbfe}
+nav button.current{background:#cddfff;box-shadow:inset 4px 0 #083aff;color:#0d32af}
+#play{background:#083aff;color:white}input{accent-color:#083aff}
+.samples{display:flex;align-items:center;gap:6px;margin:16px 0 5px;flex-wrap:wrap}
+.samples b{font-size:13px;color:#5a6675;margin-right:3px}
+.samples button{font-size:13px;color:#103597;border-radius:6px;background:#ffffffde;box-shadow:inset 0 0 0 1px #1744bf34;padding:6px 10px}
+.samples button:hover,.samples button:focus-visible{background:#083aff;color:#fff}
+nav{margin:12px 0}nav button{height:clamp(30px,4.48vh,48px)}
+@media(max-height:750px) and (min-width:741px){main{padding:8px}.samples{margin:9px 0}nav button{height:clamp(26px,4.41vh,34px)}.controls{margin:4px 0}nav{margin:6px 0}h1{margin:3px 0}header p{display:none}}
+@media(max-width:740px) and (orientation:portrait){.samples{order:2;justify-content:center;margin:7px 0;gap:4px}.samples button{padding:6px 6px}#frame{width:min(calc((100dvh - 146px)*.5625),100%)}}
+#guides{position:absolute;pointer-events:none;transform-origin:0 0;width:1080px;height:1920px;overflow:hidden}
+#guides i{position:absolute;border:3px dashed #087953;box-shadow:0 0 0 2100px #0f17334d}
+#guides strong{position:absolute;left:108px;top:98px;background:#113452;color:white;font-size:33px;padding:12px 22px;border-radius:12px}
+#guides span{position:absolute;left:108px;top:1532px;color:white;background:#113452;padding:14px 24px;font-size:31px;border-radius:12px}
+#safe[aria-pressed=true]{background:#12684d;color:white}
+@media(max-width:500px){.samples{gap:4px;margin:7px 0}.samples button{padding:6px 8px}.samples b{display:none}}
+</style></head>
+<body><main><div id="frame" aria-label="单击播放或暂停"><iframe title="9:16 动画预览" src="index.html"></iframe><div id="guides" hidden aria-hidden="true"><i></i><strong></strong><span></span></div></div>
+<aside><header><small>AI CODING　 /　 9:16　 /　 V10</small><h1>用 AI 做项目的 7 步流程</h1><p>拿笔记软件做例子，看 AI 如何帮你少返工、查漏错</p></header>
+<div class="samples" aria-label="从动作前播放"><b>看示例</b><button data-at="mess">Grill Me</button><button data-at="rewind">回退</button><button data-at="unit">第七步</button><button data-at="recap">总结</button><button id="safe" aria-pressed="false" title="循环切换共用、抖音、小红书和关闭">安全区</button></div>
+<nav aria-label="分镜跳转"></nav><input type="range" min="0" step=".01" value="0" aria-label="播放进度">
+<div class="controls"><button id="play">加载中</button><time id="pos"></time><button id="speed">1×</button><button id="mute">静音</button><button id="full">全屏</button></div>
+<p id="help">空格键播放 / 暂停　 ← → 跳转 3 秒　 点击分镜定位</p></aside></main>
+<script src="clock.js"></script><script>
+const get=x=>document.querySelector(x),f=get('iframe'),stage=get('#frame'),slider=get('input'),btn=get('#play'),nav=get('nav'),{duration,cues}=score
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const guides=get('#guides'),safe=get('#safe')
+const bounds=[null,['共用',108,288,168,460],['抖音',56,180,152,440],['小红书',56,160,140,410]]
+let guideIndex=0
+safe.onclick=()=>{
+ guideIndex=(guideIndex+1)%bounds.length
+ const mode=bounds[guideIndex]
+ guides.hidden=!mode
+ safe.setAttribute('aria-pressed',String(!!mode))
+ safe.textContent=mode?mode[0]+'框':'安全区'
+ if(!mode)return
+ const [label,left,top,right,bottom]=mode
+ guides.querySelector('i').style.inset=[top,right,bottom,left].map(n=>n+'px').join(' ')
+ guides.querySelector('strong').textContent=label+'安全区参考 · 1080 × 1920'
+ guides.querySelector('span').textContent='上 '+top+'　下 '+bottom+'　左 '+left+'　右 '+right+' px'
+}
+function resize(){
+ const w=stage.clientWidth,h=stage.clientHeight,r=Math.min(w/1080,h/1920)
+ guides.style.transform=f.style.transform='translate('+((w-r*1080)/2)+'px,'+((h-r*1920)/2)+'px) scale('+r+')'
+}
+new ResizeObserver(resize).observe(stage);resize()
+let audio,loc=0,raf,prev=-1
+const menu=[['hook','开工准备与代码自测'],['folder','新建目录，隔离旧文件'],['mess','Grill Me 帮你少做什么'],['lost','换对话，怎么少解释一遍'],['empty','笔记存本机还是云端'],['git','用 Git 恢复可用版本'],['host','电脑坏了，代码怎么找回'],['purple','找参考，检查界面'],['go','核对六项准备'],['unit','单测过了，日期怎么还错了'],['recap','开工与自测总结']].map(([scene,title])=>[cues.findIndex(c=>c.scene===scene),title])
+slider.max=duration
+menu.forEach(([i,s],j)=>{
+ let b=document.createElement('button');b.innerHTML='<span>'+['▶','01','02','03','04','05','↳','06','✓','07','◆'][j]+'</span>'+s+'<time>'+clock(cues[i].start)+'</time>'
+ b.onclick=()=>jump(cues[i].start+(audio?.paused&&cues[i].scene==='recap'?3.7:0));nav.append(b)
+})
+function paint(t){
+ loc=t;slider.value=t;get('#pos').textContent=clock(t)+' / '+clock(duration)
+ const j=menu.findLastIndex(([i])=>t>=cues[i].start)
+ if(j!=prev){Array.from(nav.children).forEach((b,k)=>b.classList.toggle('current',k===j));prev=j}
+ if(f.contentWindow.previewReady)f.contentWindow.seek(t)
+}
+function jump(t){t=Math.min(duration,Math.max(0,t));if(audio)audio.currentTime=t;paint(t)}
+function loop(){cancelAnimationFrame(raf);paint(audio.currentTime);if(!audio.paused)raf=requestAnimationFrame(loop)}
+function toggle(){if(!audio)return;if(audio.paused){if(loc>=duration-.03)jump(0);audio.play().catch(e=>get('#help').textContent=e.message)}else audio.pause()}
+let starting=false
+async function init(){
+ if(starting||!f.contentWindow.previewReady)return
+ starting=true
+ const track=f.contentDocument.querySelector('audio')
+ const blob=await (await fetch(track.src)).blob()
+ await new Promise((resolve,reject)=>{track.onloadedmetadata=resolve;track.onerror=reject;track.src=URL.createObjectURL(blob);track.load()})
+ audio=track;audio.onplay=()=>{btn.textContent='暂停';loop()};audio.onpause=()=>{btn.textContent='播放';loop()};audio.onended=()=>{btn.textContent='重播'}
+ btn.textContent='播放'
+ const requested=Number(new URLSearchParams(location.search).get('t'))
+ jump(Number.isFinite(requested)&&requested>0?requested:loc)
+ if(f.contentWindow.sceneError)get('#help').textContent='预览提示 '+f.contentWindow.sceneError
+}
+f.onload=init;init();window.addEventListener('message',e=>{if(e.source===f.contentWindow&&e.data==='ready')init()})
+slider.oninput=()=>jump(+slider.value);btn.onclick=stage.onclick=toggle
+for(const el of document.querySelectorAll('[data-at]')){
+ el.onclick=()=>{if(!audio)return;jump(cues.find(c=>c.scene===el.dataset.at).start);if(audio.paused)toggle()}
+}
+get('#speed').onclick=e=>{if(!audio)return;let arr=[.5,.75,1,1.25,1.5];audio.playbackRate=arr[(arr.indexOf(audio.playbackRate)+1)%arr.length];e.target.textContent=audio.playbackRate+'×'}
+get('#mute').onclick=e=>{if(audio)e.target.textContent=(audio.muted=!audio.muted)?'取消静音':'静音'}
+get('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
+window.addEventListener('keydown',e=>{if(['Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else jump(loc+(e.code==='ArrowLeft'?-3:3))}})
+document.addEventListener('fullscreenchange',resize)
+</script></body></html>
